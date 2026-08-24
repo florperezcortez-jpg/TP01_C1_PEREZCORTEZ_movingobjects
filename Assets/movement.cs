@@ -8,7 +8,10 @@ public class movement : MonoBehaviour
     void Start()
     {
         Debug.Log("Ready To Move!");
-        sr = GetComponent<SpriteRenderer>();
+      void awake()
+        {
+            sr = GetComponent<SpriteRenderer>();
+        }
     }
 
     // Update is called once per frame
