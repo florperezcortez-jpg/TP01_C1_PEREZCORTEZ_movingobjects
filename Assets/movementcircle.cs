@@ -1,5 +1,7 @@
 using UnityEngine;
 
+// Error: la consigna pide que el segundo sprite use EL MISMO script de movimiento, y esta clase es una copia de movement.cs con otras teclas.
+// Borra este archivo, expone las teclas como [SerializeField] private KeyCode en Movement y pone ese mismo componente en los dos sprites.
 public class movementcircle : MonoBehaviour
 {
     private SpriteRenderer sr;
@@ -9,6 +11,8 @@ public class movementcircle : MonoBehaviour
     {
         sr = GetComponent<SpriteRenderer>();
     }
+// Error: esta llave cierra la clase aca, asi que Start, Update y todo lo de abajo quedan fuera de cualquier clase y el proyecto NO COMPILA.
+// Mientras esto siga asi, ningun script del proyecto corre. Move esta llave al final del archivo, despues del cierre de Update.
 }
     
     void Start()
@@ -20,6 +24,8 @@ public class movementcircle : MonoBehaviour
     void Update()
     {
         //velocidad
+        // Suggestion: speed es una variable local que se recrea en cada frame y no se puede ajustar desde el inspector.
+        // Subila a [SerializeField] private float speed = 5f; al nivel de la clase.
         float speed = 5f;
         float step = speed * Time.deltaTime;
         
